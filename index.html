@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChemViz — See Chemistry Clearly | Free Chemistry Visualisation for Beginners</title>
+<meta name="description" content="ChemViz is a free, simple chemistry visualisation site for beginners. See atoms, molecules and reactions move. No login, no payment. Start with atoms, molecules and bonds.">
+<meta name="theme-color" content="#2563eb">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hero">
+  <span class="tag">FREE &middot; NO LOGIN &middot; NO PAYMENT</span>
+  <h1>ChemViz — See Chemistry Clearly</h1>
+  <p class="lead">Chemistry is very small. Atoms and molecules are too small to see.
+  Here you can <strong>see</strong> them, <strong>turn</strong> them, and <strong>watch reactions happen</strong> — step by step.</p>
+  <p>Made for beginners. Start from the very beginning. Simple English. Works on a phone.</p>
+</header>
+
+<nav class="main" aria-label="Main navigation">
+  <a href="#why">Why this exists</a>
+  <a href="#learn">1. Learn</a>
+  <a href="#viewer">2. Molecule Viewer</a>
+  <a href="#reactions">3. Reaction Player</a>
+  <a href="#periodic">4. Periodic Table</a>
+</nav>
+
+<main>
+
+<section id="why">
+  <h2>Why this exists</h2>
+  <p><strong>The problem:</strong> In Class 12 / HSC, chemistry is hard because it is at the micro level.
+  You cannot see an atom. You cannot see inside a molecule. You cannot see a reaction working.</p>
+  <p>School labs are not open all the time. At home, after school, there is often no lab at all.
+  So many students try to learn chemistry only from words — and the words do not make a picture in the mind.</p>
+  <p><strong>The idea:</strong> Make chemistry visual, simple and free. Show the atoms. Turn the molecule.
+  Play the reaction. Count the atoms before and after. Learn one small idea at a time.</p>
+  <p class="small">This is v0.1 — the base. Beginner first. Advanced topics come later, only after the base works well.</p>
+</section>
+
+<section id="learn">
+  <h2>1. Learn — Start at the Beginning</h2>
+  <p class="lead">Three small ideas. Learn them in order. No rush.</p>
+
+  <h3>Atoms — the smallest building blocks</h3>
+  <p>Everything is made of atoms. An atom has a centre, called the <strong>nucleus</strong>.
+  The nucleus has <strong>protons</strong> (positive charge, +) and <strong>neutrons</strong> (no charge).
+  Around the nucleus, <strong>electrons</strong> (negative charge, −) move.</p>
+  <p>Protons = the atomic number. In a neutral atom, protons = electrons.</p>
+  <div>
+    <button class="btn atom-btn active" data-atom="H">Hydrogen</button>
+    <button class="btn atom-btn secondary" data-atom="C">Carbon</button>
+    <button class="btn atom-btn secondary" data-atom="O">Oxygen</button>
+  </div>
+  <canvas id="atomCanvas" class="viewer atom-canvas" width="520" height="320" aria-label="Atom diagram"></canvas>
+  <p id="atomInfo"><strong>Hydrogen (H):</strong> 1 proton, 0 neutrons, 1 electron. The simplest atom.</p>
+  <p class="small">The picture is a simple model, not a real photo. Real atoms are much, much smaller — and electrons do not move in neat circles. This model helps you count protons, neutrons and electrons.</p>
+
+  <h3>Molecules — atoms joined together</h3>
+  <p>When two or more atoms join, they make a <strong>molecule</strong>.
+  Water is a molecule: <strong>H₂O</strong> — 2 hydrogen atoms + 1 oxygen atom.
+  Oxygen gas is a molecule too: <strong>O₂</strong> — 2 oxygen atoms.</p>
+  <p>A molecule can be made of the same atoms (O₂, H₂) or different atoms (H₂O, CO₂).</p>
+  <div class="card-grid">
+    <div class="mini-card"><h3>H₂O — Water</h3><p>2 H + 1 O. We drink it. It covers most of Earth.</p></div>
+    <div class="mini-card"><h3>CO₂ — Carbon dioxide</h3><p>1 C + 2 O. We breathe it out. Plants use it to grow.</p></div>
+    <div class="mini-card"><h3>O₂ — Oxygen gas</h3><p>2 O. We breathe it in. It helps things burn.</p></div>
+    <div class="mini-card"><h3>NaCl — Table salt</h3><p>1 Na + 1 Cl. In real salt, the atoms form a crystal, not single pairs — see the Viewer note.</p></div>
+  </div>
+
+  <h3>Chemical bonds — how atoms hold together</h3>
+  <div class="card-grid">
+    <div class="mini-card">
+      <h3>Covalent bond — sharing</h3>
+      <p>Two non-metal atoms <strong>share</strong> electrons.</p>
+      <p>Example: H₂O. Oxygen shares electrons with hydrogen. Nobody gives electrons away.</p>
+      <p>Think: two friends share a book.</p>
+    </div>
+    <div class="mini-card">
+      <h3>Ionic bond — giving and taking</h3>
+      <p>A metal atom <strong>gives</strong> an electron to a non-metal atom.</p>
+      <p>Example: NaCl. Sodium (Na) gives one electron to chlorine (Cl). Now Na is + and Cl is −, so they attract each other.</p>
+      <p>Think: one friend gives a pen, the other takes it — now they are linked.</p>
+    </div>
+  </div>
+  <p><strong>Simple rule:</strong> metal + non-metal often = ionic. Non-metal + non-metal often = covalent.</p>
+</section>
+
+<section id="viewer">
+  <h2>2. Molecule Viewer — Turn it and look inside</h2>
+  <p>Click a molecule. <strong>Drag the picture</strong> left or right to turn it. The lines are bonds. The balls are atoms.</p>
+  <div id="moleculeButtons" role="group" aria-label="Choose a molecule"></div>
+  <canvas id="molCanvas" class="viewer" width="520" height="320" aria-label="Molecule viewer. Drag to rotate."></canvas>
+  <p class="small">Drag to rotate &middot; It also turns slowly by itself.</p>
+  <div class="legend" id="molLegend"></div>
+  <h3 id="molName">Water — H₂O</h3>
+  <p id="molDesc"></p>
+  <table id="molTable" aria-label="Atoms in this molecule">
+    <thead><tr><th>Atom</th><th>Symbol</th><th>How many</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <p class="small" id="molNote"></p>
+</section>
+
+<section id="reactions">
+  <h2>3. Reaction Player — Watch a reaction happen</h2>
+  <p>A chemical reaction is atoms <strong>breaking old bonds and making new bonds</strong>. No atoms are made. No atoms are lost. They only regroup.</p>
+  <p>Choose a reaction, then press <strong>Play</strong>. Watch the steps. Check the atom count.</p>
+  <div id="reactionButtons" role="group" aria-label="Choose a reaction"></div>
+  <h3 id="rxnTitle"></h3>
+  <p id="rxnEquation"></p>
+  <div class="steps" id="rxnSteps"></div>
+  <div class="progress" aria-hidden="true"><div id="rxnProgress"></div></div>
+  <canvas id="rxnCanvas" class="stage" width="520" height="320" aria-label="Reaction animation"></canvas>
+  <p>
+    <button class="btn" id="playBtn">▶ Play reaction</button>
+    <button class="btn secondary" id="resetBtn">Reset</button>
+  </p>
+  <p id="rxnStepText"></p>
+  <table aria-label="Atom count before and after">
+    <thead><tr><th>Atom</th><th>Before (reactants)</th><th>After (products)</th><th>Balanced?</th></tr></thead>
+    <tbody id="rxnCountBody"></tbody>
+  </table>
+  <p id="rxnWhy"></p>
+</section>
+
+<section id="periodic">
+  <h2>4. Periodic Table — First 20 Elements</h2>
+  <p>Click an element. See its number, its protons and electrons, and one simple use.</p>
+  <div class="ptable" id="ptable" role="group" aria-label="Periodic table, first 20 elements"></div>
+  <div id="element-info">
+    <strong>Click an element above.</strong>
+    <p class="small">Start with Hydrogen (1), Carbon (6), Oxygen (8) and Sodium (11) — you will meet them in almost every beginner lesson.</p>
+  </div>
+  <p class="small">v0.1 shows the first 20 elements. The full table (118 elements) is a v0.2 job.</p>
+</section>
+
+</main>
+
+<footer>
+  ChemViz v0.1 — free, for students. Built 6 Dec 2026. No login. No payment. No data is collected.<br>
+  Chemistry facts are standard school chemistry. Atom pictures are simple models, not real photos.
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

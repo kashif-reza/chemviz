@@ -108,3 +108,13 @@ th { background: #eff6ff; }
 .progress > div { height: 100%; background: var(--green); width: 0%; transition: width .3s; }
 footer { text-align: center; color: var(--muted); padding: 20px; font-size: .95rem; }
 ul.tight li { margin-bottom: 6px; }
+/* HSC chapter tags + filter — same pill/button styles as the rest of the site */
+.hsc-tags { margin: 6px 0 10px; }
+.hsc-tag {
+  display: inline-block; background: #eef2ff; border: 1px solid var(--line);
+  color: var(--blue-dark); border-radius: 999px; padding: 3px 10px;
+  font-size: .88rem; font-weight: 600; margin: 2px 2px 2px 0;
+}
+.filter-bar { display: flex; flex-wrap: wrap; gap: 2px; }
+.filter-btn { padding: 9px 13px; font-size: .95rem; }
+.is-hidden { display: none !important; }

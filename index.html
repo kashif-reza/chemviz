@@ -41,6 +41,21 @@
 
 <main>
 
+<section id="chapters" aria-label="Find by HSC chapter">
+  <h2>Find by HSC chapter</h2>
+  <p>ChemViz is beginner-first, so some lessons are <strong>Foundation (SSC basics)</strong> — the simple ideas you need first.
+  Each lesson also shows the Bangladesh HSC Chemistry chapter it builds up to. Tap a chapter to see only those parts.</p>
+  <div class="filter-bar" role="group" aria-label="Filter by HSC chapter">
+    <button class="btn filter-btn active" data-filter="all" aria-pressed="true">All</button>
+    <button class="btn secondary filter-btn" data-filter="foundation">Foundation (SSC basics)</button>
+    <button class="btn secondary filter-btn" data-filter="hsc1-ch2">HSC 1st · Ch 2</button>
+    <button class="btn secondary filter-btn" data-filter="hsc1-ch3">HSC 1st · Ch 3</button>
+    <button class="btn secondary filter-btn" data-filter="hsc1-ch4">HSC 1st · Ch 4</button>
+    <button class="btn secondary filter-btn" data-filter="hsc2-ch2">HSC 2nd · Ch 2</button>
+  </div>
+  <p class="small" id="filterStatus" aria-live="polite">Showing everything. Chapter names follow the NCTB HSC Chemistry books (1st and 2nd paper).</p>
+</section>
+
 <section id="why">
   <h2>Why this exists</h2>
   <p><strong>The problem:</strong> In Class 12 / HSC, chemistry is hard because it is at the micro level.
@@ -56,7 +71,9 @@
   <h2>1. Learn — Start at the Beginning</h2>
   <p class="lead">Three small ideas. Learn them in order. No rush.</p>
 
+  <div class="tagged" data-tags="foundation hsc1-ch2">
   <h3>Atoms — the smallest building blocks</h3>
+  <p class="hsc-tags"><span class="hsc-tag">Foundation (SSC basics)</span> <span class="hsc-tag">HSC 1st Paper · Ch 2 — Qualitative Chemistry</span></p>
   <p>Everything is made of atoms. An atom has a centre, called the <strong>nucleus</strong>.
   The nucleus has <strong>protons</strong> (positive charge, +) and <strong>neutrons</strong> (no charge).
   Around the nucleus, <strong>electrons</strong> (negative charge, −) move.</p>
@@ -69,35 +86,45 @@
   <canvas id="atomCanvas" class="viewer atom-canvas" width="520" height="320" aria-label="Atom diagram"></canvas>
   <p id="atomInfo"><strong>Hydrogen (H):</strong> 1 proton, 0 neutrons, 1 electron. The simplest atom.</p>
   <p class="small">The picture is a simple model, not a real photo. Real atoms are much, much smaller — and electrons do not move in neat circles. This model helps you count protons, neutrons and electrons.</p>
+  </div>
 
+  <div class="tagged" data-tags="foundation hsc1-ch3">
   <h3>Molecules — atoms joined together</h3>
+  <p class="hsc-tags"><span class="hsc-tag">Foundation (SSC basics)</span> <span class="hsc-tag">HSC 1st Paper · Ch 3 — Periodic Properties &amp; Chemical Bonding</span></p>
   <p>When two or more atoms join, they make a <strong>molecule</strong>.
   Water is a molecule: <strong>H₂O</strong> — 2 hydrogen atoms + 1 oxygen atom.
   Oxygen gas is a molecule too: <strong>O₂</strong> — 2 oxygen atoms.</p>
   <p>A molecule can be made of the same atoms (O₂, H₂) or different atoms (H₂O, CO₂).</p>
   <div class="card-grid">
-    <div class="mini-card"><h3>H₂O — Water</h3><p>2 H + 1 O. We drink it. It covers most of Earth.</p></div>
-    <div class="mini-card"><h3>CO₂ — Carbon dioxide</h3><p>1 C + 2 O. We breathe it out. Plants use it to grow.</p></div>
-    <div class="mini-card"><h3>O₂ — Oxygen gas</h3><p>2 O. We breathe it in. It helps things burn.</p></div>
-    <div class="mini-card"><h3>NaCl — Table salt</h3><p>1 Na + 1 Cl. In real salt, the atoms form a crystal, not single pairs — see the Viewer note.</p></div>
+    <div class="mini-card tagged" data-tags="foundation hsc1-ch3"><h3>H₂O — Water</h3><p class="hsc-tags"><span class="hsc-tag">Foundation</span> <span class="hsc-tag">HSC 1st · Ch 3</span></p><p>2 H + 1 O. We drink it. It covers most of Earth.</p></div>
+    <div class="mini-card tagged" data-tags="foundation hsc1-ch3"><h3>CO₂ — Carbon dioxide</h3><p class="hsc-tags"><span class="hsc-tag">Foundation</span> <span class="hsc-tag">HSC 1st · Ch 3</span></p><p>1 C + 2 O. We breathe it out. Plants use it to grow.</p></div>
+    <div class="mini-card tagged" data-tags="foundation"><h3>O₂ — Oxygen gas</h3><p class="hsc-tags"><span class="hsc-tag">Foundation (SSC basics)</span></p><p>2 O. We breathe it in. It helps things burn.</p></div>
+    <div class="mini-card tagged" data-tags="foundation hsc1-ch3"><h3>NaCl — Table salt</h3><p class="hsc-tags"><span class="hsc-tag">Foundation</span> <span class="hsc-tag">HSC 1st · Ch 3</span></p><p>1 Na + 1 Cl. In real salt, the atoms form a crystal, not single pairs — see the Viewer note.</p></div>
   </div>
 
+  </div>
+
+  <div class="tagged" data-tags="foundation hsc1-ch3">
   <h3>Chemical bonds — how atoms hold together</h3>
+  <p class="hsc-tags"><span class="hsc-tag">Foundation (SSC basics)</span> <span class="hsc-tag">HSC 1st Paper · Ch 3 — Periodic Properties &amp; Chemical Bonding</span></p>
   <div class="card-grid">
-    <div class="mini-card">
+    <div class="mini-card tagged" data-tags="foundation hsc1-ch3">
       <h3>Covalent bond — sharing</h3>
+      <p class="hsc-tags"><span class="hsc-tag">Foundation</span> <span class="hsc-tag">HSC 1st · Ch 3</span></p>
       <p>Two non-metal atoms <strong>share</strong> electrons.</p>
       <p>Example: H₂O. Oxygen shares electrons with hydrogen. Nobody gives electrons away.</p>
       <p>Think: two friends share a book.</p>
     </div>
-    <div class="mini-card">
+    <div class="mini-card tagged" data-tags="foundation hsc1-ch3">
       <h3>Ionic bond — giving and taking</h3>
+      <p class="hsc-tags"><span class="hsc-tag">Foundation</span> <span class="hsc-tag">HSC 1st · Ch 3</span></p>
       <p>A metal atom <strong>gives</strong> an electron to a non-metal atom.</p>
       <p>Example: NaCl. Sodium (Na) gives one electron to chlorine (Cl). Now Na is + and Cl is −, so they attract each other.</p>
       <p>Think: one friend gives a pen, the other takes it — now they are linked.</p>
     </div>
   </div>
   <p><strong>Simple rule:</strong> metal + non-metal often = ionic. Non-metal + non-metal often = covalent.</p>
+  </div>
 </section>
 
 <section id="viewer">
@@ -108,6 +135,7 @@
   <p class="small">Drag to rotate &middot; It also turns slowly by itself.</p>
   <div class="legend" id="molLegend"></div>
   <h3 id="molName">Water — H₂O</h3>
+  <p class="hsc-tags" id="molTags"></p>
   <p id="molDesc"></p>
   <table id="molTable" aria-label="Atoms in this molecule">
     <thead><tr><th>Atom</th><th>Symbol</th><th>How many</th></tr></thead>
@@ -122,6 +150,7 @@
   <p>Choose a reaction, then press <strong>Play</strong>. Watch the steps. Check the atom count.</p>
   <div id="reactionButtons" role="group" aria-label="Choose a reaction"></div>
   <h3 id="rxnTitle"></h3>
+  <p class="hsc-tags" id="rxnTags"></p>
   <p id="rxnEquation"></p>
   <div class="steps" id="rxnSteps"></div>
   <div class="progress" aria-hidden="true"><div id="rxnProgress"></div></div>
@@ -138,8 +167,9 @@
   <p id="rxnWhy"></p>
 </section>
 
-<section id="periodic">
+<section id="periodic" class="tagged" data-tags="foundation hsc1-ch3">
   <h2>4. Periodic Table — First 20 Elements</h2>
+  <p class="hsc-tags"><span class="hsc-tag">Foundation (SSC basics)</span> <span class="hsc-tag">HSC 1st Paper · Ch 3 — Periodic Properties &amp; Chemical Bonding</span></p>
   <p>Click an element. See its number, its protons and electrons, and one simple use.</p>
   <div class="ptable" id="ptable" role="group" aria-label="Periodic table, first 20 elements"></div>
   <div id="element-info">
@@ -153,7 +183,8 @@
 
 <footer>
   ChemViz v0.1 — free, for students. Built 6 Dec 2026. No login. No payment. No data is collected.<br>
-  Chemistry facts are standard school chemistry. Atom pictures are simple models, not real photos.
+  Chemistry facts are standard school chemistry. Atom pictures are simple models, not real photos.<br>
+  Chapter tags use Bangladesh HSC Chemistry chapter names (NCTB, 1st and 2nd paper). “Foundation” means SSC-level basics that build up to that HSC chapter.
 </footer>
 
 <script src="app.js"></script>

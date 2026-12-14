@@ -11,6 +11,21 @@ function el(tag, cls, text) {
   return e;
 }
 
+/* ---------- HSC chapter tags ----------
+   Chapter names follow the Bangladesh HSC Chemistry books (NCTB):
+   1st paper Ch 2 Qualitative Chemistry, Ch 3 Periodic Properties &
+   Chemical Bonding, Ch 4 Chemical Changes; 2nd paper Ch 2 Organic
+   Chemistry. "Foundation" = SSC-level basics that build up to HSC. */
+function renderTags(id, labels) {
+  var box = $(id);
+  if (!box) return;
+  box.innerHTML = '';
+  (labels || []).forEach(function (label) {
+    box.appendChild(el('span', 'hsc-tag', label));
+    box.appendChild(document.createTextNode(' '));
+  });
+}
+
 /* ---------- 1. LEARN: atom explorer ---------- */
 var ATOMS = {
   H: { name: 'Hydrogen', symbol: 'H', protons: 1, neutrons: 0, electrons: 1,
@@ -93,39 +108,39 @@ var ATOM_STYLE = {
 };
 // coords are in molecule units; bonds are [index, index] pairs
 var MOLECULES = {
-  H2O: { name: 'Water', formula: 'H₂O',
+  H2O: { name: 'Water', formula: 'H₂O', tags: 'foundation hsc1-ch3', tagLabels: ['Foundation', 'HSC 1st · Ch 3 — Bonding & shape'],
     desc: 'Water. 2 hydrogen atoms joined to 1 oxygen atom. The H–O–H angle is about 104.5°, so the molecule is bent, not straight.',
     note: 'Bent shape: the two hydrogen atoms are on the same side of the oxygen atom.',
     atoms: [{ e: 'O', p: [0, 0, 0] }, { e: 'H', p: [0.75, 0.55, 0] }, { e: 'H', p: [-0.75, 0.55, 0] }],
     bonds: [[0, 1], [0, 2]] },
-  CO2: { name: 'Carbon dioxide', formula: 'CO₂',
+  CO2: { name: 'Carbon dioxide', formula: 'CO₂', tags: 'foundation hsc1-ch3', tagLabels: ['Foundation', 'HSC 1st · Ch 3 — Bonding & shape'],
     desc: 'Carbon dioxide. 1 carbon atom joined to 2 oxygen atoms. We breathe it out, and plants use it to grow.',
     note: 'Straight shape: O–C–O is a straight line.',
     atoms: [{ e: 'C', p: [0, 0, 0] }, { e: 'O', p: [1.15, 0, 0] }, { e: 'O', p: [-1.15, 0, 0] }],
     bonds: [[0, 1], [0, 2]] },
-  O2: { name: 'Oxygen gas', formula: 'O₂',
+  O2: { name: 'Oxygen gas', formula: 'O₂', tags: 'foundation', tagLabels: ['Foundation (SSC basics)'],
     desc: 'Oxygen gas. 2 oxygen atoms joined together. This is the oxygen we breathe in from the air.',
     note: 'The two oxygen atoms share two pairs of electrons (a double bond).',
     atoms: [{ e: 'O', p: [-0.6, 0, 0] }, { e: 'O', p: [0.6, 0, 0] }],
     bonds: [[0, 1]] },
-  H2: { name: 'Hydrogen gas', formula: 'H₂',
+  H2: { name: 'Hydrogen gas', formula: 'H₂', tags: 'foundation', tagLabels: ['Foundation (SSC basics)'],
     desc: 'Hydrogen gas. 2 hydrogen atoms joined together. It is the lightest gas.',
     note: 'The two hydrogen atoms share one pair of electrons (a single bond).',
     atoms: [{ e: 'H', p: [-0.38, 0, 0] }, { e: 'H', p: [0.38, 0, 0] }],
     bonds: [[0, 1]] },
-  NaCl: { name: 'Sodium chloride (table salt)', formula: 'NaCl',
+  NaCl: { name: 'Sodium chloride (table salt)', formula: 'NaCl', tags: 'foundation hsc1-ch3', tagLabels: ['Foundation', 'HSC 1st · Ch 3 — Ionic bonding'],
     desc: 'Sodium chloride. 1 sodium atom and 1 chlorine atom. Sodium gives one electron to chlorine, so they attract each other.',
     note: 'Simple model only: in real salt, Na⁺ and Cl⁻ ions form a large crystal, not single NaCl pairs.',
     atoms: [{ e: 'Na', p: [-0.7, 0, 0] }, { e: 'Cl', p: [0.7, 0, 0] }],
     bonds: [[0, 1]] },
-  CH4: { name: 'Methane', formula: 'CH₄',
+  CH4: { name: 'Methane', formula: 'CH₄', tags: 'foundation hsc1-ch3 hsc2-ch2', tagLabels: ['Foundation', 'HSC 1st · Ch 3 — Shape', 'HSC 2nd · Ch 2 — Organic Chemistry'],
     desc: 'Methane. 1 carbon atom joined to 4 hydrogen atoms. It is the main part of natural gas.',
     note: 'Tetrahedral shape: the 4 hydrogen atoms point to the corners of a pyramid shape.',
     atoms: [{ e: 'C', p: [0, 0, 0] },
       { e: 'H', p: [0.62, 0.62, 0.62] }, { e: 'H', p: [0.62, -0.62, -0.62] },
       { e: 'H', p: [-0.62, 0.62, -0.62] }, { e: 'H', p: [-0.62, -0.62, 0.62] }],
     bonds: [[0, 1], [0, 2], [0, 3], [0, 4]] },
-  NH3: { name: 'Ammonia', formula: 'NH₃',
+  NH3: { name: 'Ammonia', formula: 'NH₃', tags: 'foundation hsc1-ch3', tagLabels: ['Foundation', 'HSC 1st · Ch 3 — Shape'],
     desc: 'Ammonia. 1 nitrogen atom joined to 3 hydrogen atoms. It is used in fertilisers and cleaning products.',
     note: 'Pyramidal shape: nitrogen is at the top, with 3 hydrogen atoms below it.',
     atoms: [{ e: 'N', p: [0, 0.2, 0] },
@@ -177,6 +192,7 @@ function showMolecule(key) {
     b.classList.toggle('active', on); b.classList.toggle('secondary', !on);
   });
   $('molName').textContent = m.name + ' — ' + m.formula;
+  renderTags('molTags', m.tagLabels);
   $('molDesc').textContent = m.desc;
   $('molNote').textContent = m.note;
   // legend + count table
@@ -200,6 +216,7 @@ var molBtnBox = $('moleculeButtons');
 Object.keys(MOLECULES).forEach(function (key) {
   var b = el('button', 'btn secondary', MOLECULES[key].name + '  ' + MOLECULES[key].formula);
   b.setAttribute('data-mol', key);
+  b.setAttribute('data-tags', MOLECULES[key].tags);
   b.addEventListener('click', function () { showMolecule(key); });
   molBtnBox.appendChild(b);
 });
@@ -221,7 +238,7 @@ showMolecule('H2O');
 // Each atom: el, start [x,y], mid [x,y], end [x,y]. Canvas is 520 x 320.
 var REACTIONS = {
   water: {
-    title: 'Hydrogen + Oxygen → Water',
+    title: 'Hydrogen + Oxygen → Water', tags: 'foundation hsc1-ch4', tagLabels: ['Foundation', 'HSC 1st · Ch 4 — Chemical Changes'],
     equation: '2H₂ + O₂ → 2H₂O',
     steps: [
       'Step 1 — Reactants: 2 hydrogen molecules (H₂) and 1 oxygen molecule (O₂).',
@@ -242,7 +259,7 @@ var REACTIONS = {
     ]
   },
   salt: {
-    title: 'Sodium + Chlorine → Sodium chloride (table salt)',
+    title: 'Sodium + Chlorine → Sodium chloride (table salt)', tags: 'foundation hsc1-ch3', tagLabels: ['Foundation', 'HSC 1st · Ch 3 — Ionic bonding'],
     equation: '2Na + Cl₂ → 2NaCl  (in short form: Na + Cl → NaCl)',
     steps: [
       'Step 1 — Reactants: 2 sodium atoms (Na) and 1 chlorine molecule (Cl₂).',
@@ -261,7 +278,7 @@ var REACTIONS = {
     ]
   },
   neutral: {
-    title: 'Hydrochloric acid + Sodium hydroxide → Salt + Water',
+    title: 'Hydrochloric acid + Sodium hydroxide → Salt + Water', tags: 'foundation hsc1-ch4', tagLabels: ['Foundation', 'HSC 1st · Ch 4 — Acids & bases'],
     equation: 'HCl + NaOH → NaCl + H₂O',
     steps: [
       'Step 1 — Reactants: 1 HCl molecule and 1 NaOH unit.',
@@ -321,6 +338,7 @@ function showReaction(key) {
     b.classList.toggle('active', on); b.classList.toggle('secondary', !on);
   });
   $('rxnTitle').textContent = r.title;
+  renderTags('rxnTags', r.tagLabels);
   $('rxnEquation').innerHTML = '<strong>' + r.equation + '</strong>';
   $('rxnWhy').textContent = r.why;
   var steps = $('rxnSteps'); steps.innerHTML = '';
@@ -349,6 +367,7 @@ var rxnBtnBox = $('reactionButtons');
 Object.keys(REACTIONS).forEach(function (key) {
   var b = el('button', 'btn secondary', REACTIONS[key].title);
   b.setAttribute('data-rxn', key);
+  b.setAttribute('data-tags', REACTIONS[key].tags);
   b.addEventListener('click', function () { showReaction(key); });
   rxnBtnBox.appendChild(b);
 });
@@ -408,3 +427,68 @@ ELEMENTS.forEach(function (e) {
   });
   ptable.appendChild(b);
 });
+
+/* ---------- 5. FIND BY HSC CHAPTER (filter) ---------- */
+var FILTER_LABELS = {
+  all: 'Showing everything. Chapter names follow the NCTB HSC Chemistry books (1st and 2nd paper).',
+  foundation: 'Showing Foundation (SSC basics) — start here if chemistry is new for you. Tap All to see everything again.',
+  'hsc1-ch2': 'Showing HSC 1st Paper · Ch 2 — Qualitative Chemistry (atoms first). Tap All to see everything again.',
+  'hsc1-ch3': 'Showing HSC 1st Paper · Ch 3 — Periodic Properties & Chemical Bonding. Tap All to see everything again.',
+  'hsc1-ch4': 'Showing HSC 1st Paper · Ch 4 — Chemical Changes. Tap All to see everything again.',
+  'hsc2-ch2': 'Showing HSC 2nd Paper · Ch 2 — Organic Chemistry. Tap All to see everything again.'
+};
+function matchesFilter(tags, filter) {
+  return filter === 'all' || (' ' + (tags || '') + ' ').indexOf(' ' + filter + ' ') !== -1;
+}
+function applyFilter(filter) {
+  if (!FILTER_LABELS[filter]) filter = 'all';
+  document.querySelectorAll('.filter-btn').forEach(function (b) {
+    var on = b.getAttribute('data-filter') === filter;
+    b.classList.toggle('active', on);
+    b.classList.toggle('secondary', !on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  // tagged lessons, cards and the periodic-table section
+  document.querySelectorAll('.tagged').forEach(function (node) {
+    node.classList.toggle('is-hidden', !matchesFilter(node.getAttribute('data-tags'), filter));
+  });
+  // molecule buttons: hide non-matching, keep a visible molecule selected
+  var firstMol = null, molVisible = false;
+  document.querySelectorAll('#moleculeButtons .btn').forEach(function (b) {
+    var show = matchesFilter(b.getAttribute('data-tags'), filter);
+    b.classList.toggle('is-hidden', !show);
+    if (show && !firstMol) firstMol = b.getAttribute('data-mol');
+    if (show && b.getAttribute('data-mol') === currentMol) molVisible = true;
+  });
+  if (firstMol && !molVisible) showMolecule(firstMol);
+  // reaction buttons: same idea
+  var firstRxn = null, rxnVisible = false;
+  document.querySelectorAll('#reactionButtons .btn').forEach(function (b) {
+    var show = matchesFilter(b.getAttribute('data-tags'), filter);
+    b.classList.toggle('is-hidden', !show);
+    if (show && !firstRxn) firstRxn = b.getAttribute('data-rxn');
+    if (show && b.getAttribute('data-rxn') === currentRxn) rxnVisible = true;
+  });
+  if (firstRxn && !rxnVisible) showReaction(firstRxn);
+  // whole sections: hide when nothing inside matches
+  $('why').classList.toggle('is-hidden', filter !== 'all');
+  var learnVisible = false;
+  document.querySelectorAll('#learn > .tagged').forEach(function (node) {
+    if (!node.classList.contains('is-hidden')) learnVisible = true;
+  });
+  $('learn').classList.toggle('is-hidden', !learnVisible);
+  $('viewer').classList.toggle('is-hidden', !firstMol);
+  $('reactions').classList.toggle('is-hidden', !firstRxn);
+  $('filterStatus').textContent = FILTER_LABELS[filter];
+  try {
+    var url = filter === 'all' ? location.pathname : location.pathname + '?chapter=' + filter;
+    history.replaceState(null, '', url);
+  } catch (e) { /* file:// or old browser: filter still works */ }
+}
+document.querySelectorAll('.filter-btn').forEach(function (b) {
+  b.addEventListener('click', function () { applyFilter(b.getAttribute('data-filter')); });
+});
+(function initFilter() {
+  var m = /[?&]chapter=([a-z0-9-]+)/.exec(location.search);
+  if (m && FILTER_LABELS[m[1]] && m[1] !== 'all') applyFilter(m[1]);
+})();
